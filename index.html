@@ -3,58 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>अरुन्धती गुरुकुलम् — Gaṇita Tools</title>
+<title>अरुन्धती गुरुकुलम्</title>
 <style>
   :root{ --ink:#2c1c10; --marigold:#f2a71b; --parchment:#fbead0; --nav-h:54px; }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+  [hidden]{display:none !important}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);font-family:'Segoe UI',Tahoma,'Nirmala UI',Arial,sans-serif}
   nav{height:var(--nav-h);display:flex;align-items:stretch;gap:4px;padding:0 12px;background:var(--ink);border-bottom:3px solid var(--marigold);overflow-x:auto}
   .brand{display:flex;align-items:center;color:var(--marigold);font-size:1.05rem;font-weight:600;padding-right:14px;margin-right:6px;border-right:1px solid rgba(255,255,255,.2);white-space:nowrap}
-  nav button{background:transparent;border:0;color:#e9dcc6;font:inherit;font-size:.95rem;padding:0 15px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px}
+  nav button{background:transparent;border:0;color:#e9dcc6;font:inherit;font-size:.95rem;padding:0 14px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px}
   nav button:hover{color:#fff;background:rgba(255,255,255,.06)}
   nav button.active{color:#fff;font-weight:600;background:rgba(242,167,27,.16);border-bottom-color:var(--marigold)}
-  nav button:focus-visible,.cap button:focus-visible{outline:2px solid var(--marigold);outline-offset:-2px}
+  button:focus-visible{outline:2px solid var(--marigold);outline-offset:-2px}
   nav .sp{flex:1}
+  nav .zoom{display:flex;align-items:center;gap:2px;margin:0 6px;border-left:1px solid rgba(255,255,255,.2);padding-left:10px}
+  nav .zoom button{padding:0 11px;margin:0;border:0;font-size:1.1rem}
+  nav .zoom .zv{min-width:58px;font-size:.85rem;color:var(--marigold)}
   nav button.view{color:var(--marigold);font-weight:600;border-left:1px solid rgba(255,255,255,.2)}
   .stage{height:calc(100% - var(--nav-h));position:relative}
   .cell{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--parchment);overflow:hidden}
   .wrap{position:relative;flex:1;min-height:0;overflow:hidden}
   iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:var(--parchment);transform-origin:0 0}
-  .cap{display:none;align-items:center;justify-content:space-between;background:#3b2a1a;color:#f3e6cf;padding:3px 10px;font-size:.85rem}
+  .cap{display:none;align-items:center;justify-content:space-between;gap:8px;background:#3b2a1a;color:#f3e6cf;padding:3px 10px;font-size:.85rem}
+  .cap .zc{display:flex;gap:4px;align-items:center}
   .cap button{background:transparent;border:1px solid rgba(255,255,255,.3);color:#f3e6cf;border-radius:4px;font-size:.8rem;cursor:pointer;padding:1px 8px}
   .cap button:hover{background:rgba(255,255,255,.12)}
-  /* tab view */
+  .cap .zv{min-width:52px}
   .stage.tabs .cell{position:absolute;inset:0;display:none}
   .stage.tabs .cell.active{display:flex}
-  /* all-four view */
   .stage.all{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:6px}
   .stage.all .cap{display:flex}
   .stage.all .cell{border:2px solid #4a3722;border-radius:6px}
-  .stage.all .cell:focus-within{border-color:var(--marigold)}
+  .stage.all .cell:focus-within,.stage.all .cell.cur{border-color:var(--marigold)}
 </style>
 </head>
 <body>
 <nav role="tablist">
   <span class="brand">अरुन्धती गुरुकुलम्</span>
   <button role="tab" data-app="binary">Binary Converter</button>
-  <button role="tab" data-app="magic">मायामञ्जूषा · Magic Square</button>
-  <button role="tab" data-app="sugan">सुगणितम् · Matrix Sum</button>
-  <button role="tab" data-app="vritta">वृत्तविनोदः · Range</button>
+  <button role="tab" data-app="magic">मायामञ्जूषा</button>
+  <button role="tab" data-app="sugan">सुगणितम्</button>
+  <button role="tab" data-app="vritta">वृत्तविनोदः</button>
   <span class="sp"></span>
+  <div class="zoom" id="zoomBox" title="Zoom this tool"><button id="zOut" aria-label="Zoom out">−</button><button id="zVal" class="zv" aria-label="Reset zoom">100%</button><button id="zIn" aria-label="Zoom in">+</button></div>
   <button class="view" id="viewBtn" title="Switch between one tool at a time and all four on one screen"></button>
 </nav>
 <div class="stage tabs" id="stage">
-  <div class="cell" data-app="binary"><div class="cap"><span>Binary Converter</span><button data-full="binary">Open full</button></div><div class="wrap"><iframe title="Binary Converter"></iframe></div></div>
-  <div class="cell" data-app="magic"><div class="cap"><span>मायामञ्जूषा · Magic Square</span><button data-full="magic">Open full</button></div><div class="wrap"><iframe title="Magic Square 7x7"></iframe></div></div>
-  <div class="cell" data-app="sugan"><div class="cap"><span>सुगणितम् · Matrix Sum</span><button data-full="sugan">Open full</button></div><div class="wrap"><iframe title="Suganitam"></iframe></div></div>
-  <div class="cell" data-app="vritta"><div class="cap"><span>वृत्तविनोदः · Range</span><button data-full="vritta">Open full</button></div><div class="wrap"><iframe title="Vrittavinodah"></iframe></div></div>
+  <div class="cell" data-app="binary"><div class="cap"><span>Binary Converter</span><span class="zc"><button data-z="-">−</button><button data-z="0" class="zv">100%</button><button data-z="+">+</button><button data-full>Open full</button></span></div><div class="wrap"><iframe title="Binary Converter"></iframe></div></div>
+  <div class="cell" data-app="magic"><div class="cap"><span>मायामञ्जूषा</span><span class="zc"><button data-z="-">−</button><button data-z="0" class="zv">100%</button><button data-z="+">+</button><button data-full>Open full</button></span></div><div class="wrap"><iframe title="Magic Square 7x7"></iframe></div></div>
+  <div class="cell" data-app="sugan"><div class="cap"><span>सुगणितम्</span><span class="zc"><button data-z="-">−</button><button data-z="0" class="zv">100%</button><button data-z="+">+</button><button data-full>Open full</button></span></div><div class="wrap"><iframe title="Suganitam"></iframe></div></div>
+  <div class="cell" data-app="vritta"><div class="cap"><span>वृत्तविनोदः</span><span class="zc"><button data-z="-">−</button><button data-z="0" class="zv">100%</button><button data-z="+">+</button><button data-full>Open full</button></span></div><div class="wrap"><iframe title="Vrittavinodah"></iframe></div></div>
 </div>
 
 <script type="text/plain" id="src-binary"><!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>अरुन्धती गुरुकुलम् — NAVADHARA</title>
+<title>अरुन्धती गुरुकुलम्</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Cormorant+Garamond:wght@500;600&family=Cormorant+SC:wght@600&family=Frank+Ruhl+Libre:wght@400;500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -133,7 +138,7 @@
   }
 
   .devanagari{
-    font-family:'Tiro Devanagari Hindi', serif;
+    font-family:'Tiro Devanagari Hindi','Noto Serif Devanagari','Nirmala UI','Mangal',serif;
     font-size: clamp(1.9rem, 6vw, 2.5rem);
     background: linear-gradient(100deg, var(--oxblood-deep), var(--magenta) 55%, var(--indigo));
     -webkit-background-clip: text;
@@ -314,9 +319,8 @@
   <div class="frame">
     <header>
       <p class="devanagari">अरुन्धती गुरुकुलम्</p>
-      <p class="brand">NAVADHARA</p>
       <div class="rule"></div>
-      <p class="tagline">Decimal to Binary</p>
+      
     </header>
 
     <div class="tabs" role="tablist">
@@ -334,7 +338,7 @@
 
     <div class="result-area" id="resultArea"></div>
 
-    <footer>अरुन्धती गुरुकुलम् · NAVADHARA</footer>
+    <footer>अरुन्धती गुरुकुलम्</footer>
   </div>
 </div>
 
@@ -476,7 +480,7 @@ body{
     min-height:100vh;
     display:block;
     background:linear-gradient(135deg,#efe8ff,#d8c8ff);
-    font-family:Arial,sans-serif;
+    font-family:Arial,'Nirmala UI','Noto Sans Devanagari','Mangal',sans-serif;
     overflow:auto;
 }
 
@@ -779,7 +783,7 @@ document.getElementById("gInput").addEventListener("keydown", e => {
 </html>
 </script>
 <script type="text/plain" id="src-sugan"><!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="blue">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -819,7 +823,7 @@ body{
 	position: relative;
 	margin: 0 auto;}
 .topbar{display:flex;justify-content:center;text-align:center;align-items:center;gap:12px;margin-bottom:12px}
-.title-block h1{margin:0;color:#e0ffff;font-size:2rem;font-family: 'Times New Roman', serif;letter-spacing:0.4px;text-shadow:0 6px 18px rgba(0,0,0,0.35)}
+.title-block h1{margin:0;color:#e0ffff;font-size:2rem;font-family: 'Times New Roman','Nirmala UI','Noto Serif Devanagari','Mangal',serif;letter-spacing:0.4px;text-shadow:0 6px 18px rgba(0,0,0,0.35)}
 .subtitle{font-size:0.9rem;color:rgba(255,255,255,0.85);margin-top:4px}
 
 .controls{display:flex;gap:8px;align-items:center}
@@ -923,12 +927,6 @@ tr:first-child td:first-child input::before {
 }
 
 /* Theme-specific top row colors */
-:root.dark tr:first-child td input,
-:root.dark input[id^="0-"] {
-	background: linear-gradient(180deg,#4a4a4a,#2a2a2a) !important;
-	color: #e0ffff !important;
-	font-weight: bold !important;
-}
 
 :root.blue tr:first-child td input,
 :root.blue input[id^="0-"] {
@@ -937,12 +935,6 @@ tr:first-child td:first-child input::before {
 	font-weight: bold !important;
 }
 
-:root.green tr:first-child td input,
-:root.green input[id^="0-"] {
-	background: linear-gradient(180deg,#065f46,#166534) !important;
-	color: #d1fae5 !important;
-	font-weight: bold !important;
-}
 
 :root.red tr:first-child td input,
 :root.red input[id^="0-"] {
@@ -973,9 +965,6 @@ tr.pair td:first-child input::before {
 }
 
 /* dark theme toggle support */
-:root.dark body { background: linear-gradient(135deg,#071033,#0b1b2b) }
-:root.dark .container{background: linear-gradient(180deg, rgba(0,0,0,0.48), rgba(0,0,0,0.32)); border-color: rgba(255,255,255,0.04)}
-:root.dark input{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)) !important; color:#e0ffff !important; box-shadow: none !important; font-weight: bold !important}
 
 /* blue theme */
 :root.blue{
@@ -991,17 +980,6 @@ tr.pair td:first-child input::before {
 :root.blue input{background:linear-gradient(180deg,#dbeafe,#bfdbfe) !important; color:var(--input-color) !important; font-weight: bold !important}
 
 /* green theme */
-:root.green{
-	--bg1:#166534;
-	--bg2:#10b981;
-	--card-bg: rgba(255,255,255,0.06);
-	--accent:#34d399;
-	--muted: rgba(255,255,255,0.9);
-	--input-color: #065f46;
-}
-:root.green body { background: linear-gradient(135deg,var(--bg1),var(--bg2)) }
-:root.green .container{background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border-color: rgba(255,255,255,0.06)}
-:root.green input{background:linear-gradient(180deg,#d1fae5,#a7f3d0) !important; color:var(--input-color) !important; font-weight: bold !important}
 
 /* red theme */
 :root.red{
@@ -1104,6 +1082,19 @@ body .wrong input {
 	box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
 }
 
+/* ===== additions ===== */
+td{position:relative}
+.container{padding:20px 100px}
+.dir{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:18px;font-size:44px;font-weight:bold;color:#fff;opacity:.45;white-space:nowrap;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.dir.locked{opacity:1;color:#ffe082}
+@keyframes cue{0%,100%{box-shadow:0 0 0 4px #ffd54f,0 0 18px 4px rgba(255,213,79,.7)}50%{box-shadow:0 0 0 6px #fff59d,0 0 34px 12px rgba(255,213,79,.95)}}
+:root input[id]:focus{outline:5px solid #ffd54f !important;outline-offset:5px !important;animation:cue 1.1s ease-in-out infinite}
+:root body input.d-ok{background:linear-gradient(180deg,#a5f3a5,#34c534) !important;color:#073b07 !important}
+:root body input.d-bad{background:linear-gradient(180deg,#ff9a9a,#e11d1d) !important;color:#fff !important;box-shadow:0 0 20px rgba(255,0,0,.6) !important}
+:root body input.d-ref{background:linear-gradient(180deg,#ffe29a,#ffb300) !important;color:#4a2b00 !important}
+:root body .correct input{background:linear-gradient(180deg,#90EE90,#32CD32) !important;box-shadow:0 0 20px rgba(0,255,0,.5) !important}
+
+
 </style>
 </head>
 <body>
@@ -1189,391 +1180,270 @@ body .wrong input {
 	</div>
 	<script>
 document.addEventListener('DOMContentLoaded', () => {
-	// helpers
-	const allInputs = () => Array.from(document.querySelectorAll('input[id]'));
 	const get = id => document.getElementById(id);
+	const allInputs = () => Array.from(document.querySelectorAll('input[id]'));
+	const rowInputs = r => Array.from(document.querySelectorAll(`input[id^="${r}-"]`));
 
-	// enforce single digit for 0th row
+	const rowDirection = {};   // locked typing direction per row: 1 = left→right, -1 = right→left
+	let rapidFireMode = false;
+	let lastFocusId = '0-0';
+	let flashTimer = null;
+
+	document.addEventListener('focusin', e => {
+		if (/^\d+-\d$/.test(e.target.id || '')) lastFocusId = e.target.id;
+	});
+
+	/* ---------- direction arrows beside rows 1-5 ---------- */
+	[0, 1, 2, 3, 4].forEach(r => {
+		const td = get(`${r}-6`)?.parentElement;
+		if (!td) return;
+		const s = document.createElement('span');
+		s.className = 'dir';
+		s.id = `dir-${r}`;
+		td.appendChild(s);
+	});
+	function updateDirs() {
+		[0, 1, 2, 3, 4].forEach(r => {
+			const s = get(`dir-${r}`);
+			if (!s) return;
+			const d = r === 0 ? 1 : rowDirection[r];
+			let t = d === 1 ? '→' : d === -1 ? '←' : '⇄';
+			if (rapidFireMode && r > 0) t += '⇅';
+			s.textContent = t;
+			s.classList.toggle('locked', d !== undefined);
+		});
+	}
+	function resetDirections() {
+		Object.keys(rowDirection).forEach(k => delete rowDirection[k]);
+		updateDirs();
+	}
+
+	/* ---------- row 1 (audience) ---------- */
 	document.querySelectorAll('input[id^="0-"]').forEach(input => {
 		input.addEventListener('input', function() {
-			this.value = (this.value || '').slice(0,1).replace(/[^\d]/g,'')
+			this.value = (this.value || '').slice(0,1).replace(/[^\d]/g,'');
 			if (this.value) {
-				const col = Number(this.id.split('-')[1])
-				if (col < 6) {
-					get(`0-${col+1}`)?.focus()
-				} else if (col === 6) {
-					get('12-6')?.focus()
-				}
+				const col = Number(this.id.split('-')[1]);
+				if (col === 0) resetDirections();          // a new game starts
+				if (col < 6) get(`0-${col+1}`)?.focus();
+				else if (col === 6) get('12-6')?.focus();
 			}
-		})
+		});
 		input.addEventListener('keydown', function(e) {
-			if (e.key === 'Backspace') {
+			if (e.key === 'Backspace' && !e.ctrlKey) {
 				e.preventDefault();
 				this.value = this.value.slice(0, -1);
-				const col = Number(this.id.split('-')[1])
-				if (col>0) get(`0-${col-1}`)?.focus()
+				const col = Number(this.id.split('-')[1]);
+				if (col > 0) get(`0-${col-1}`)?.focus();
 			}
-		})
-	})
+		});
+	});
 
-	// machine answer fires when the LAST box of row 4 is typed: col 0 when typing right-to-left,
-	// col 6 when typing left-to-right, or whenever row 4 is completely filled (any order)
+	/* ---------- rows 2-5 (ids 1-4) ---------- */
 	const shouldCompute = (row, col) => {
 		if (row !== 4) return false;
 		if (rowDirection[4] === -1 && col === 0) return true;
 		if (rowDirection[4] === 1 && col === 6) return true;
-		return Array.from(document.querySelectorAll('input[id^="4-"]')).every(i => i.value !== '');
+		return rowInputs(4).every(i => i.value !== '');
 	};
+	const startCol = dir => (dir === 1 ? 0 : 6);
 
-	// remember direction for each row
-const rowDirection = {};
+	document.querySelectorAll('input[id^="1-"], input[id^="2-"], input[id^="3-"], input[id^="4-"]').forEach(input => {
+		input.addEventListener('keydown', function (e) {
+			const [row, col] = this.id.split('-').map(Number);
 
-// rows 1–4 navigation
-document.querySelectorAll(
-	'input[id^="1-"], input[id^="2-"], input[id^="3-"], input[id^="4-"]'
-).forEach(input => {
+			if (/^\d$/.test(e.key) && !e.ctrlKey && !e.altKey && !e.metaKey) {
+				e.preventDefault();
+				this.value = e.key;
+				if (rowDirection[row] === undefined) {
+					rowDirection[row] = col <= 3 ? 1 : -1;
+					updateDirs();
+				}
+				if (shouldCompute(row, col)) { setTimeout(computeSum, 0); return; }
 
-	input.addEventListener('keydown', function (e) {
-
-		const [row, col] = this.id.split('-').map(Number);
-
-		// number keys → type + auto move
-		if (/^\d$/.test(e.key)) {
-			e.preventDefault();
-			this.value = e.key;
-
-			// lock direction once per row
-			if (rowDirection[row] === undefined) {
-				rowDirection[row] = col <= 3 ? 1 : -1;
-			}
-
-			// machine answer trigger
-			if (shouldCompute(row, col)) {
-				setTimeout(computeSum, 0);
+				let nextRow = row, nextCol = col;
+				const dir = rowDirection[row];
+				if (rapidFireMode) {
+					if (row % 2 === 1) nextRow = row + 1;
+					else { nextRow = row - 1; nextCol = col + dir; }
+					// first pair finished -> continue with the second pair
+					if (row === 2 && (nextCol < 0 || nextCol > 6)) { nextRow = 3; nextCol = startCol(dir); }
+				} else {
+					nextCol = col + dir;
+					// row finished -> continue with the next row
+					if ((nextCol < 0 || nextCol > 6) && row < 4) { nextRow = row + 1; nextCol = startCol(dir); }
+				}
+				if (nextRow >= 1 && nextRow <= 4 && nextCol >= 0 && nextCol <= 6) get(`${nextRow}-${nextCol}`)?.focus();
 				return;
 			}
 
-			let nextRow = row;
-			let nextCol = col;
-
-			// RAPID FIRE MODE (zig-zag)
-			if (rapidFireMode) {
-
-				if (rowDirection[row] === 1) {
-					// left → right zigzag
-					if (row % 2 === 1) {
-						nextRow = row + 1;
-					} else {
-						nextRow = row - 1;
-						nextCol = col + 1;
-					}
+			if (e.key === 'Backspace' && !e.ctrlKey) {
+				e.preventDefault();
+				this.value = '';
+				let prevRow = row, prevCol = col;
+				const dir = rowDirection[row];
+				if (rapidFireMode) {
+					if (row % 2 === 0) prevRow = row - 1;
+					else { prevRow = row + 1; prevCol = col - dir; }
 				} else {
-					// right → left zigzag
-					if (row % 2 === 1) {
-						nextRow = row + 1;
-					} else {
-						nextRow = row - 1;
-						nextCol = col - 1;
+					prevCol = col - dir;
+					if ((prevCol < 0 || prevCol > 6) && row > 1) {      // back into the previous row
+						prevRow = row - 1;
+						prevCol = rowDirection[prevRow] === 1 ? 6 : rowDirection[prevRow] === -1 ? 0 : 6;
 					}
 				}
-
-			} else {
-
-				// NORMAL MODE
-				nextCol = col + rowDirection[row];
+				if (prevRow >= 1 && prevRow <= 4 && prevCol >= 0 && prevCol <= 6) get(`${prevRow}-${prevCol}`)?.focus();
+				return;
 			}
 
-			if (
-				nextRow >= 1 &&
-				nextRow <= 4 &&
-				nextCol >= 0 &&
-				nextCol <= 6
-			) {
-				get(`${nextRow}-${nextCol}`)?.focus();
-			}
-
-			return;
-		}
-
-		// backspace → erase + move back
-		if (e.key === 'Backspace') {
-			e.preventDefault();
-			this.value = '';
-
-			let prevRow = row;
-			let prevCol = col;
-
-			if (rapidFireMode) {
-
-				if (rowDirection[row] === 1) {
-					if (row % 2 === 0) {
-						prevRow = row - 1;
-					} else {
-						prevRow = row + 1;
-						prevCol = col - 1;
-					}
-				} else {
-					if (row % 2 === 0) {
-						prevRow = row - 1;
-					} else {
-						prevRow = row + 1;
-						prevCol = col + 1;
-					}
-				}
-
-			} else {
-				prevCol = col - rowDirection[row];
-			}
-
-			if (
-				prevRow >= 1 &&
-				prevRow <= 4 &&
-				prevCol >= 0 &&
-				prevCol <= 6
-			) {
-				get(`${prevRow}-${prevCol}`)?.focus();
-			}
-
-			return;
-		}
-
-		// arrow keys = manual override
-		if (e.key === 'ArrowLeft') {
-			e.preventDefault();
-			if (col > 0) get(`${row}-${col - 1}`)?.focus();
-			return;
-		}
-
-		if (e.key === 'ArrowRight') {
-			e.preventDefault();
-			if (col < 6) get(`${row}-${col + 1}`)?.focus();
-			return;
-		}
-
-		if (e.key === 'ArrowUp') {
-			e.preventDefault();
-			if (row > 1) get(`${row - 1}-${col}`)?.focus();
-			return;
-		}
-
-		if (e.key === 'ArrowDown') {
-			e.preventDefault();
-			if (row < 4) get(`${row + 1}-${col}`)?.focus();
-			return;
-		}
-
+			if (e.key === 'ArrowLeft')  { e.preventDefault(); if (col > 0) get(`${row}-${col - 1}`)?.focus(); return; }
+			if (e.key === 'ArrowRight') { e.preventDefault(); if (col < 6) get(`${row}-${col + 1}`)?.focus(); return; }
+			if (e.key === 'ArrowUp')    { e.preventDefault(); if (row > 1) get(`${row - 1}-${col}`)?.focus(); return; }
+			if (e.key === 'ArrowDown')  { e.preventDefault(); if (row < 4) get(`${row + 1}-${col}`)?.focus(); return; }
+		});
 	});
 
-});
-	// navigation for row 11: move left on input
-	document.querySelectorAll('input[id^="11-"]').forEach(input => {
+	/* ---------- machine answer (row 11) ---------- */
+	rowInputs(11).forEach(input => {
 		input.addEventListener('input', function() {
-			this.value = (this.value || '').slice(0,1).replace(/[^\d]/g,'')
+			this.value = (this.value || '').slice(0,1).replace(/[^\d]/g,'');
 			if (this.value) {
-				const col = Number(this.id.split('-')[1])
-				if (col > 0) {
-					get(`11-${col-1}`)?.focus()
-				} else if (col === 0) {
-					// stay or move to next
-					get('12-0')?.focus()
-				}
+				const col = Number(this.id.split('-')[1]);
+				if (col > 0) get(`11-${col-1}`)?.focus(); else get('12-0')?.focus();
 			}
-		})
+		});
 		input.addEventListener('keydown', function(e) {
-			if (e.key === 'Backspace') {
+			if (e.key === 'Backspace' && !e.ctrlKey) {
 				e.preventDefault();
 				this.value = this.value.slice(0, -1);
-				const col = Number(this.id.split('-')[1])
-				if (col < 6) get(`11-${col+1}`)?.focus()
+				const col = Number(this.id.split('-')[1]);
+				if (col < 6) get(`11-${col+1}`)?.focus();
 			}
-		})
-	})
+		});
+	});
 
-	// computeSum: machine answer = sum of all 5 numbers (row 0 + rows 1-4), shown in row 11
 	function computeSum() {
 		const rowNumber = r => {
-			const digits = Array.from(document.querySelectorAll(`input[id^="${r}-"]`))
-				.map(i => (i.value || '0').slice(0,1).replace(/[^\d]/g, '') || '0');
+			const digits = rowInputs(r).map(i => (i.value || '0').slice(0,1).replace(/[^\d]/g, '') || '0');
 			return BigInt(digits.join('') || '0');
 		};
 		try {
 			let sum = 0n;
 			for (let r = 0; r <= 4; r++) sum += rowNumber(r);
 			let sumStr = sum.toString();
-			const outCells = Array.from(document.querySelectorAll('input[id^="11-"]'));
+			const outCells = rowInputs(11);
 			const N = outCells.length;
-			// pad or take rightmost N digits
 			if (sumStr.length < N) sumStr = sumStr.padStart(N, '0');
-			if (sumStr.length > N) sumStr = sumStr.slice(-N);
-			outCells.forEach((cell, idx) => {
-				cell.value = sumStr[idx] ?? '0';
-			});
+			if (sumStr.length > N) sumStr = sumStr.slice(-N);     // machine answer keeps the last 7 digits
+			outCells.forEach((cell, idx) => { cell.value = sumStr[idx] ?? '0'; });
 		} catch (err) {
-			// fail silently but log
 			console.error('computeSum error', err);
 		}
-		judge(true);
-		document.activeElement.blur();
+		judge();
+		document.activeElement?.blur();
 	}
 
-	// compare Student Answer with Machine Answer: match -> green flash, mismatch -> red (stays until changed)
-	let flashTimer = null;
-	const box11 = () => document.querySelector('input[id^="11-"]').closest('.last-row');
-	const box12 = () => document.querySelector('input[id^="12-"]').closest('.additional-row');
+	/* ---------- checking the student's prediction ---------- */
+	const box11 = () => document.querySelector('.last-row');
+	const box12 = () => document.querySelector('.additional-row');
 	function clearJudge() {
 		clearTimeout(flashTimer);
 		[box11(), box12()].forEach(b => b.classList.remove('correct', 'wrong'));
+		rowInputs(11).concat(rowInputs(12)).forEach(i => i.classList.remove('d-ok', 'd-bad', 'd-ref'));
 	}
-	function judge(fromCompute) {
+	function judge() {
 		clearJudge();
-		const m = Array.from(document.querySelectorAll('input[id^="11-"]')).map(i => i.value);
-		const st = Array.from(document.querySelectorAll('input[id^="12-"]')).map(i => i.value);
-		if (!m.every(v => v !== '')) return; // machine answer not shown yet
-		const studentFull = st.every(v => v !== '');
-		const matched = m.every((v, i) => v === st[i]);
-		if (studentFull && !matched) {
-			[box11(), box12()].forEach(b => b.classList.add('wrong'));
-		} else if ((studentFull && matched) || fromCompute) {
+		const mIn = rowInputs(11), sIn = rowInputs(12);
+		const m = mIn.map(i => i.value), st = sIn.map(i => i.value);
+		if (!m.every(v => v !== '')) return;        // machine answer not shown yet
+		if (st.every(v => v === '')) return;        // nothing predicted -> no verdict
+		const first = st.findIndex(v => v !== '');
+		let complete = true, allMatch = true;
+		st.forEach((v, i) => {
+			if (v === '') {
+				if (i < first) {                      // blank leading box counts as 0
+					if (m[i] !== '0') { sIn[i].classList.add('d-bad'); mIn[i].classList.add('d-ref'); allMatch = false; }
+				} else complete = false;
+				return;
+			}
+			if (v === m[i]) sIn[i].classList.add('d-ok');
+			else { sIn[i].classList.add('d-bad'); mIn[i].classList.add('d-ref'); allMatch = false; }
+		});
+		if (complete && allMatch) {
+			rowInputs(11).concat(rowInputs(12)).forEach(i => i.classList.remove('d-ok', 'd-bad', 'd-ref'));
 			[box11(), box12()].forEach(b => b.classList.add('correct'));
 			flashTimer = setTimeout(clearJudge, 3000);
 		}
 	}
-	const checkMatch = () => judge(false);
 
-	// keyboard shortcuts
-const themes = ['', 'dark', 'blue', 'green', 'red'];
-let currentThemeIndex = 0;
-
-// rapid fire toggle
-let rapidFireMode = false;
-
-function toggleTheme() {
-	document.documentElement.className =
-		themes[currentThemeIndex];
-
-	currentThemeIndex =
-		(currentThemeIndex + 1) % themes.length;
-}
-
-document.addEventListener('keydown', (e) => {
-
-	if (e.ctrlKey) {
-
-		// RESET
-		if (
-			e.shiftKey &&
-			(e.key === 'r' || e.key === 'R')
-		) {
-			e.preventDefault();
-
-			allInputs().forEach(i => i.value = '');
-			clearJudge();
-
+	/* ---------- resets ---------- */
+	function clearMachine() { rowInputs(11).forEach(i => { i.value = ''; }); clearJudge(); }
+	function resetAll() {
+		allInputs().forEach(i => { i.value = ''; });
+		clearJudge();
+		resetDirections();
+		get('0-0')?.focus();
+	}
+	function resetRow() {
+		const ae = document.activeElement;
+		const id = ae && /^\d+-\d$/.test(ae.id) ? ae.id : lastFocusId;
+		const row = Number(id.split('-')[0]);
+		if (row === 0) {
+			rowInputs(0).forEach(i => { i.value = ''; });
+			clearMachine();
 			get('0-0')?.focus();
-
-			// clear row directions
-			Object.keys(rowDirection).forEach(
-				key => delete rowDirection[key]
-			);
+		} else if (row >= 1 && row <= 4) {
+			const rows = rapidFireMode ? (row <= 2 ? [1, 2] : [3, 4]) : [row];
+			const dir = rowDirection[rows[0]];
+			rows.forEach(r => { rowInputs(r).forEach(i => { i.value = ''; }); delete rowDirection[r]; });
+			updateDirs();
+			clearMachine();
+			get(`${rows[0]}-${startCol(dir)}`)?.focus();
+		} else if (row === 11) {
+			clearMachine();
+		} else if (row === 12) {
+			rowInputs(12).forEach(i => { i.value = ''; });
+			clearJudge();
+			get('12-6')?.focus();
 		}
-
-		// THEME CHANGE
-		else if (
-			e.key === 't' ||
-			e.key === 'T'
-		) {
-			e.preventDefault();
-			toggleTheme();
-		}
-
-		// RAPID FIRE TOGGLE
-else if (
-	e.key === 'q' ||
-	e.key === 'Q'
-) {
-	e.preventDefault();
-
-	rapidFireMode = !rapidFireMode;
-
-	if (rapidFireMode) {
-
-		// force red theme
-		document.documentElement.className = 'red';
-
-	} else {
-
-		// restore selected theme
-		document.documentElement.className =
-			themes[currentThemeIndex];
 	}
 
-	console.log(
-		rapidFireMode
-			? 'Rapid Fire ON'
-			: 'Rapid Fire OFF'
-	);
-}
-	}
-});
-
-	// linear navigation for additional row 12
-	// manual navigation for row 12 (Student Answer)
-document.querySelectorAll('input[id^="12-"]').forEach(input => {
-
-	input.addEventListener('keydown', function(e) {
-
-		const col = Number(this.id.split('-')[1]);
-
-		// number keys
-		if (/^\d$/.test(e.key)) {
-			e.preventDefault();
-			this.value = e.key;
-			checkMatch();
-			return;
-		}
-
-		// backspace = erase only
-		if (e.key === 'Backspace') {
-			e.preventDefault();
-			this.value = '';
-			checkMatch();
-			return;
-		}
-
-		// left arrow
-		if (e.key === 'ArrowLeft') {
-			e.preventDefault();
-			if (col > 0) {
-				get(`12-${col - 1}`)?.focus();
+	/* ---------- student answer (row 12) ---------- */
+	rowInputs(12).forEach(input => {
+		input.addEventListener('keydown', function(e) {
+			const col = Number(this.id.split('-')[1]);
+			if (/^\d$/.test(e.key) && !e.ctrlKey && !e.altKey && !e.metaKey) {
+				e.preventDefault(); this.value = e.key; judge(); return;
 			}
-			return;
-		}
-
-		// right arrow
-		if (e.key === 'ArrowRight') {
-			e.preventDefault();
-			if (col < 6) {
-				get(`12-${col + 1}`)?.focus();
+			if (e.key === 'Backspace' && !e.ctrlKey) {
+				e.preventDefault(); this.value = ''; judge(); return;
 			}
-			return;
-		}
-
-		// Enter = move left
-		if (e.key === 'Enter') {
-			e.preventDefault();
-
-			if (col > 0) {
-				get(`12-${col - 1}`)?.focus();
-			} else {
-				get('1-6')?.focus();
+			if (e.key === 'ArrowLeft')  { e.preventDefault(); if (col > 0) get(`12-${col - 1}`)?.focus(); return; }
+			if (e.key === 'ArrowRight') { e.preventDefault(); if (col < 6) get(`12-${col + 1}`)?.focus(); return; }
+			if (e.key === 'Enter') {
+				e.preventDefault();
+				if (col > 0) get(`12-${col - 1}`)?.focus(); else get('1-6')?.focus();
 			}
-		}
-
+		});
 	});
 
+	/* ---------- normal = blue, Rapid Fire = red ---------- */
+	function applyTheme() {
+		document.documentElement.className = rapidFireMode ? 'red' : 'blue';
+		updateDirs();
+	}
+	function toggleRapid() { rapidFireMode = !rapidFireMode; applyTheme(); }
+
+	document.addEventListener('keydown', e => {
+		if (!e.ctrlKey || e.altKey || e.metaKey) return;
+		const k = e.key.toLowerCase();
+		if (e.shiftKey && k === 'r') { e.preventDefault(); resetAll(); }
+		else if (k === 'q') { e.preventDefault(); toggleRapid(); }
+		else if (e.key === 'Backspace') { e.preventDefault(); resetRow(); }
+	});
+
+	applyTheme();
 });
-	// initial load - last row remains empty
-})
 
 <\/script>
 </body>
@@ -3851,36 +3721,36 @@ document.addEventListener('DOMContentLoaded', function() {
 <\/script>
         <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Automatically focus next input for uibox1 to uibox9
-    for (let i = 1; i <= 9; i++) {
-        const currentBox = document.getElementById('uibox' + i);
-        const nextBox = document.getElementById('uibox' + (i + 1));
-        const prevBox = document.getElementById('uibox' + (i - 1));
-        if (currentBox) {
-            currentBox.addEventListener('input', function(e) {
-                // Move to next box if filled
-                if (currentBox.value.length === currentBox.maxLength && nextBox) {
-                    nextBox.focus();
-                    currentBox.blur();
+    const box = i => document.getElementById('uibox' + i);
+    for (let i = 1; i <= 10; i++) {
+        const cur = box(i);
+        if (!cur) continue;
+        const next = box(i + 1), prev = box(i - 1);
+
+        // select the content on focus so a filled box can simply be typed over
+        cur.addEventListener('focus', () => setTimeout(() => { if (document.activeElement === cur) cur.select(); }, 0));
+
+        // move on as soon as a box is filled
+        cur.addEventListener('input', () => {
+            if (cur.value.length >= cur.maxLength && next) next.focus();
+        });
+
+        // Backspace: clear this box; if it is already empty, clear the previous one and step back to it
+        cur.addEventListener('keydown', e => {
+            if (e.key === 'Backspace' && !e.ctrlKey && !e.altKey && !e.metaKey) {
+                e.preventDefault();
+                if (cur.value !== '') {
+                    cur.value = '';
+                    if (i === 10 && window.vvClearRows) window.vvClearRows();
+                } else if (prev) {
+                    prev.value = '';
+                    prev.focus();
                 }
-                // Move to previous box if cleared (only if not the first box)
-                if (currentBox.value.length === 0 && prevBox) {
-                    prevBox.focus();
-                }
-            });
-            // Move to previous box on Backspace if box is empty
-            currentBox.addEventListener('keydown', function(e) {
-                if (
-                    e.key === 'Backspace' &&
-                    currentBox.value.length === 0 &&
-                    prevBox
-                ) {
-                    prevBox.focus();
-                }
-            });
-        }
+            }
+        });
     }
 });
+
 <\/script>
         <script>
 function focusTbcBoxes() {
@@ -3907,7 +3777,7 @@ function focusTbcBoxes() {
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
         <style>
 body {
-    font-family: 'Noto Serif', 'Arial', sans-serif;
+    font-family: 'Noto Serif', 'Arial', 'Nirmala UI', 'Noto Serif Devanagari', 'Mangal', sans-serif;
     text-align: center;
     margin-top: 50px;
     background: linear-gradient(120deg, #e75480 0%, #b39ddb 60%, #fffaf0 100%);
@@ -4108,6 +3978,17 @@ body {
     from { color: inherit; }
     to   { color: transparent; }
 }
+
+/* ===== additions ===== */
+#vv-tools{margin:4px auto 10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+#vv-tools button{font:600 18px 'Noto Serif','Nirmala UI',Arial,sans-serif;padding:8px 16px;border-radius:12px;border:2.5px solid #b39ddb;background:#e0d7fa;color:#232946;cursor:pointer;box-shadow:0 2px 12px rgba(179,157,219,.25)}
+#vv-tools button:hover:not(:disabled){box-shadow:0 0 14px #b39ddb}
+#vv-tools button:disabled{opacity:.4;cursor:default}
+#vv-tools button small{font-weight:400;opacity:.65;margin-left:6px;font-size:13px}
+#vv-tools .vv-danger{border-color:#e75480;background:#ffe0e6;color:#9b1c47}
+#vv-msg{margin:0 auto 12px;max-width:760px;padding:10px 18px;border-radius:12px;background:#fff1f2;border:2px solid #e11d48;color:#9f1239;font:600 20px 'Noto Serif','Nirmala UI',Arial,sans-serif}
+#vv-msg[hidden]{display:none}
+
 
 </style>
     </head>
@@ -4328,20 +4209,115 @@ body {
                 <input id="9rab10" type="number" class="rab-input"><br><br>
             </div>
         </center>
-    </body>
+    <script>
+(function(){
+  var msgEl = null;
+  function hideMsg(){ if(msgEl) msgEl.hidden = true; }
+  function showMsg(t){
+    if(!msgEl) return;
+    msgEl.textContent = t; msgEl.hidden = false;
+    clearTimeout(showMsg.t); showMsg.t = setTimeout(hideMsg, 6000);
+  }
+  // replace the blocking alert() popup with an inline message
+  window.alert = function(m){ showMsg(String(m)); };
+
+  window.vvClearRows = function(){
+    var pre = ['-3','-2','-1','','+1','+2','+3'], vid = ['v-3','v-2','v-1','v1','v+1','v+2','v+3'];
+    pre.forEach(function(p, k){
+      var v = document.getElementById(vid[k]); if(v) v.value = '';
+      for(var n = 1; n <= 10; n++){ var b = document.getElementById(p + 'box' + n); if(b) b.value = ''; }
+    });
+    document.querySelectorAll('input.rab-input').forEach(function(i){ i.value = ''; });
+  };
+
+  function init(){
+    var center = document.querySelectorAll('center')[1];
+    var tb = document.createElement('div');
+    tb.id = 'vv-tools';
+    tb.innerHTML =
+      '<button type="button" data-a="undo" disabled>↶ Undo <small>Ctrl+Z</small></button>' +
+      '<button type="button" data-a="redo" disabled>↷ Redo <small>Ctrl+Y</small></button>' +
+      '<button type="button" data-a="clear" class="vv-danger">✕ Clear all <small>Ctrl+1</small></button>';
+    msgEl = document.createElement('div');
+    msgEl.id = 'vv-msg'; msgEl.hidden = true; msgEl.setAttribute('role', 'alert');
+    center.prepend(msgEl); center.prepend(tb);
+
+    var gn = document.getElementById('givennumber');
+
+    /* ----- undo / redo: snapshots of every box ----- */
+    function snap(){ var o = {}; document.querySelectorAll('input[id]').forEach(function(i){ o[i.id] = i.value; }); return JSON.stringify(o); }
+    var hist = [snap()], hi = 0, tmr = null;
+    var bUndo = tb.querySelector('[data-a="undo"]'), bRedo = tb.querySelector('[data-a="redo"]');
+    function btns(){ bUndo.disabled = hi <= 0; bRedo.disabled = hi >= hist.length - 1; }
+    function record(delay){
+      clearTimeout(tmr);
+      tmr = setTimeout(function(){
+        var s = snap();
+        if(s !== hist[hi]){
+          hist = hist.slice(0, hi + 1); hist.push(s); hi = hist.length - 1;
+          if(hist.length > 200){ hist.shift(); hi--; }
+          btns();
+        }
+      }, delay || 0);
+    }
+    function restore(s){
+      var o = JSON.parse(s);
+      document.querySelectorAll('input[id]').forEach(function(i){ i.value = (i.id in o) ? o[i.id] : ''; });
+      hideMsg();
+    }
+    function undo(){ if(hi > 0){ hi--; restore(hist[hi]); btns(); } }
+    function redo(){ if(hi < hist.length - 1){ hi++; restore(hist[hi]); btns(); } }
+
+    document.addEventListener('input', function(){ record(0); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === 'Backspace') record(0); });
+    document.addEventListener('keydown', function(e){
+      if(!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      var k = e.key.toLowerCase();
+      if(k === 'z' && !e.shiftKey){ e.preventDefault(); undo(); }
+      else if(k === 'y' || (k === 'z' && e.shiftKey)){ e.preventDefault(); redo(); }
+      else if(e.key === '1'){                  // Clear all: also empty the hidden helper boxes
+        document.querySelectorAll('input.rab-input').forEach(function(i){ i.value = ''; });
+        hideMsg(); record(320);
+      }
+    }, true);
+
+    tb.addEventListener('mousedown', function(e){ e.preventDefault(); });
+    tb.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b || b.disabled) return;
+      var a = b.dataset.a;
+      if(a === 'undo') undo();
+      else if(a === 'redo') redo();
+      else if(a === 'clear') document.dispatchEvent(new KeyboardEvent('keydown', {key:'1', ctrlKey:true, bubbles:true, cancelable:true}));
+    });
+
+    /* ----- inline message for numbers above 1024 ----- */
+    gn.addEventListener('input', hideMsg);
+    gn.addEventListener('keydown', function(e){
+      if(e.key !== 'Enter') return;
+      var v = Number(gn.value);
+      if(gn.value !== '' && v > 1024) showMsg('वृत्तसङ्ख्या 1 – 1024 मध्ये एव भवेत् · Please enter a number from 1 to 1024');
+      else if(v >= 1) hideMsg();
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+<\/script>
+</body>
 </html></script>
 
 <script>
 (function(){
   const apps=['binary','magic','sugan','vritta'];
   // natural page size of each tool; used to shrink it to fit its box in the all-four view
-  const DESIGN={binary:[760,720],magic:[1640,1080],sugan:[760,720],vritta:[1180,1120]};
+  const DESIGN={binary:[760,720],magic:[1640,1080],sugan:[820,720],vritta:[1180,1120]};
   const stage=document.getElementById('stage');
-  const loaded={};
-  let view='tabs', current='binary';
   const $=s=>document.querySelector(s);
   const cell=a=>$('.cell[data-app="'+a+'"]');
   const frame=a=>cell(a).querySelector('iframe');
+  const loaded={}, zoom={binary:1,magic:1,sugan:1,vritta:1};
+  let view='tabs', current='binary';
+  try{ const s=JSON.parse(localStorage.getItem('ganitaZoom')||'{}'); apps.forEach(a=>{ if(s[a]>=.25&&s[a]<=3) zoom[a]=s[a]; }); }catch(e){}
 
   function load(a){
     if(loaded[a]) return;
@@ -4352,17 +4328,25 @@ body {
 
   function fit(){
     apps.forEach(a=>{
-      const f=frame(a);
-      if(view==='all'){
-        const w=f.parentElement.clientWidth,h=f.parentElement.clientHeight,[dw,dh]=DESIGN[a];
-        const s=Math.min(w/dw,h/dh);
-        f.style.width=dw+'px'; f.style.height=dh+'px';
-        f.style.transform='translate('+((w-dw*s)/2)+'px,'+((h-dh*s)/2)+'px) scale('+s+')';
-      }else{
-        f.style.width=f.style.height=f.style.transform='';
-      }
+      const f=frame(a), w=f.parentElement.clientWidth, h=f.parentElement.clientHeight;
+      if(!w||!h) return;                       // hidden cell
+      let base=1;
+      if(view==='all'){ const d=DESIGN[a]; base=Math.min(w/d[0],h/d[1]); }
+      const e=base*zoom[a];
+      f.style.width=(w/e)+'px'; f.style.height=(h/e)+'px'; f.style.transform='scale('+e+')';
     });
   }
+  function zoomUI(){
+    const pct=a=>Math.round(zoom[a]*100)+'%';
+    $('#zVal').textContent=pct(current);
+    apps.forEach(a=>{ cell(a).querySelector('.cap .zv').textContent=pct(a); });
+  }
+  function setZoom(a,z){
+    zoom[a]=Math.round(Math.min(3,Math.max(.25,z))*100)/100;
+    try{localStorage.setItem('ganitaZoom',JSON.stringify(zoom))}catch(e){}
+    fit(); zoomUI();
+  }
+  const stepZ=(a,d)=>setZoom(a,zoom[a]+d*0.1);
 
   function render(){
     stage.className='stage '+view;
@@ -4375,13 +4359,29 @@ body {
       b.classList.toggle('active',on); b.setAttribute('aria-selected',on);
     });
     $('#viewBtn').textContent=view==='tabs'?'⊞ Show all 4':'▭ One at a time';
+    $('#zoomBox').hidden=view==='all';
+    zoomUI();
     requestAnimationFrame(()=>{ fit(); if(view==='tabs') focusFrame(current); });
     const h=view==='all'?'all':current;
     if(location.hash!=='#'+h) history.replaceState(null,'','#'+h);
   }
 
+
   document.querySelectorAll('nav button[data-app]').forEach(b=>b.addEventListener('click',()=>{view='tabs';current=b.dataset.app;render();}));
-  document.querySelectorAll('[data-full]').forEach(b=>b.addEventListener('click',()=>{view='tabs';current=b.dataset.full;render();}));
+  document.querySelectorAll('.cap').forEach(cap=>{
+    const a=cap.parentElement.dataset.app;
+    cap.addEventListener('click',e=>{
+      const b=e.target.closest('button'); if(!b) return;
+      if(b.hasAttribute('data-full')){ view='tabs'; current=a; render(); }
+      else if(b.dataset.z==='+') stepZ(a,1);
+      else if(b.dataset.z==='-') stepZ(a,-1);
+      else if(b.dataset.z==='0') setZoom(a,1);
+    });
+    cap.parentElement.addEventListener('mouseenter',()=>{ if(view==='all'){ current=a; apps.forEach(x=>cell(x).classList.toggle('cur',x===a)); } });
+  });
+  $('#zOut').addEventListener('click',()=>stepZ(current,-1));
+  $('#zIn').addEventListener('click',()=>stepZ(current,1));
+  $('#zVal').addEventListener('click',()=>setZoom(current,1));
   $('#viewBtn').addEventListener('click',()=>{view=view==='tabs'?'all':'tabs';render();});
   window.addEventListener('resize',fit);
   window.addEventListener('hashchange',init);
