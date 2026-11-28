@@ -5,54 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>अरुन्धती गुरुकुलम्</title>
 <style>
-  :root{ --ink:#2c1c10; --marigold:#f2a71b; --parchment:#fbead0; --nav-h:54px; }
+  :root{ --ink:#2c1c10; --marigold:#f2a71b; --parchment:#fbead0; --nav-h:42px; }
   *{box-sizing:border-box}
-  [hidden]{display:none !important}
-  html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);font-family:'Segoe UI',Tahoma,'Nirmala UI',Arial,sans-serif}
-  nav{height:var(--nav-h);display:flex;align-items:stretch;gap:4px;padding:0 12px;background:var(--ink);border-bottom:3px solid var(--marigold);overflow-x:auto}
-  .brand{display:flex;align-items:center;color:var(--marigold);font-size:1.05rem;font-weight:600;padding-right:14px;margin-right:6px;border-right:1px solid rgba(255,255,255,.2);white-space:nowrap}
-  nav button{background:transparent;border:0;color:#e9dcc6;font:inherit;font-size:.95rem;padding:0 14px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px}
-  nav button:hover{color:#fff;background:rgba(255,255,255,.06)}
-  nav button.active{color:#fff;font-weight:600;background:rgba(242,167,27,.16);border-bottom-color:var(--marigold)}
-  button:focus-visible{outline:2px solid var(--marigold);outline-offset:-2px}
-  nav .sp{flex:1}
-  nav .zoom{display:flex;align-items:center;gap:2px;margin:0 6px;border-left:1px solid rgba(255,255,255,.2);padding-left:10px}
-  nav .zoom button{padding:0 11px;margin:0;border:0;font-size:1.1rem}
-  nav .zoom .zv{min-width:58px;font-size:.85rem;color:var(--marigold)}
-  nav button.view{color:var(--marigold);font-weight:600;border-left:1px solid rgba(255,255,255,.2)}
-  .stage{height:calc(100% - var(--nav-h));position:relative}
-  .cell{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--parchment);overflow:hidden}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);font-family:'Segoe UI',Tahoma,'Nirmala UI','Noto Serif Devanagari','Mangal',Arial,sans-serif}
+  header{height:var(--nav-h);display:flex;align-items:center;justify-content:center;border-bottom:3px solid var(--marigold);color:var(--marigold);font-size:1.15rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+  .stage{height:calc(100% - var(--nav-h));display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:2fr 3fr;gap:6px;padding:6px}
+  /* top row: three equal divisions; bottom row: two equal divisions */
+  .cell[data-app="binary"]{grid-column:1/3;grid-row:1}
+  .cell[data-app="sugan"] {grid-column:3/5;grid-row:1}
+  .cell[data-app="bell"]  {grid-column:5/7;grid-row:1}
+  .cell[data-app="magic"] {grid-column:1/4;grid-row:2}
+  .cell[data-app="vritta"]{grid-column:4/7;grid-row:2}
+  .cell{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--parchment);border:2px solid #4a3722;border-radius:6px}
+  .cell:focus-within{border-color:var(--marigold)}
   .wrap{position:relative;flex:1;min-height:0;overflow:hidden}
   iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:var(--parchment);transform-origin:0 0}
-  .cap{display:none;align-items:center;justify-content:space-between;gap:8px;background:#3b2a1a;color:#f3e6cf;padding:3px 10px;font-size:.85rem}
-  .cap .zc{display:flex;gap:4px;align-items:center}
-  .cap button{background:transparent;border:1px solid rgba(255,255,255,.3);color:#f3e6cf;border-radius:4px;font-size:.8rem;cursor:pointer;padding:1px 8px}
-  .cap button:hover{background:rgba(255,255,255,.12)}
-  .cap .zv{min-width:52px}
-  .stage.tabs .cell{position:absolute;inset:0;display:none}
-  .stage.tabs .cell.active{display:flex}
-  .stage.all{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:6px}
-  .stage.all .cap{display:flex}
-  .stage.all .cell{border:2px solid #4a3722;border-radius:6px}
-  .stage.all .cell:focus-within,.stage.all .cell.cur{border-color:var(--marigold)}
+  .zc{position:absolute;top:4px;right:6px;z-index:5;display:flex;gap:2px;opacity:.35;transition:opacity .15s}
+  .cell:hover .zc{opacity:1}
+  .zc button{background:rgba(44,28,16,.85);border:1px solid rgba(255,255,255,.3);color:#f3e6cf;border-radius:4px;font-size:.8rem;cursor:pointer;padding:1px 8px;min-width:26px}
+  .zc button:hover{background:#5b3f25}
+  .zc .zv{min-width:50px}
+  /* bell tally division */
+  .bellcell{container-type:size;background:linear-gradient(160deg,#fbead0,#f5d9a8)}
+  .bell{margin:auto;display:flex;flex-direction:column;align-items:center;gap:1cqmin;color:#2c1c10}
+  .bell .bt{font-size:9cqmin;font-weight:600;color:#8f1338}
+  #bellBtn{background:transparent;border:0;cursor:pointer;padding:0;line-height:1}
+  #bellIcon{display:inline-block;font-size:64px;font-size:34cqmin;transform-origin:50% 0}
+  #bellIcon.ring{animation:ring .7s ease-out}
+  @keyframes ring{0%{transform:rotate(0)}15%{transform:rotate(22deg)}30%{transform:rotate(-18deg)}45%{transform:rotate(14deg)}60%{transform:rotate(-10deg)}80%{transform:rotate(5deg)}100%{transform:rotate(0)}}
+  #bellCount{font-size:48px;font-size:26cqmin;font-weight:700;line-height:1;color:#0f6e5c;font-variant-numeric:tabular-nums}
+  #bellReset{margin-top:2cqmin;background:transparent;border:1.5px solid rgba(44,28,16,.35);border-radius:8px;color:#5a4632;font-size:14px;font-size:6cqmin;padding:.2em .9em;cursor:pointer}
+  #bellReset:hover{background:rgba(44,28,16,.08)}
+  button:focus-visible{outline:2px solid var(--marigold);outline-offset:-2px}
 </style>
 </head>
 <body>
-<nav role="tablist">
-  <span class="brand">अरुन्धती गुरुकुलम्</span>
-  <button role="tab" data-app="binary">Binary Converter</button>
-  <button role="tab" data-app="magic">मायामञ्जूषा</button>
-  <button role="tab" data-app="sugan">सुगणितम्</button>
-  <button role="tab" data-app="vritta">वृत्तविनोदः</button>
-  <span class="sp"></span>
-  <div class="zoom" id="zoomBox" title="Zoom this tool"><button id="zOut" aria-label="Zoom out">−</button><button id="zVal" class="zv" aria-label="Reset zoom">100%</button><button id="zIn" aria-label="Zoom in">+</button></div>
-  <button class="view" id="viewBtn" title="Switch between one tool at a time and all four on one screen"></button>
-</nav>
-<div class="stage tabs" id="stage">
-  <div class="cell" data-app="binary"><div class="cap"><span>Binary Converter</span><span class="zc"><button data-z="-">−</button><button data-z="0" class="zv">100%</button><button data-z="+">+</button><button data-full>Open full</button></span></div><div class="wrap"><iframe title="Binary Converter"></iframe></div></div>
-  <div class="cell" data-app="magic"><div class="cap"><span>मायामञ्जूषा</span><span class="zc"><button data-z="-">−</button><button data-z="0" class="zv">100%</button><button data-z="+">+</button><button data-full>Open full</button></span></div><div class="wrap"><iframe title="Magic Square 7x7"></iframe></div></div>
-  <div class="cell" data-app="sugan"><div class="cap"><span>सुगणितम्</span><span class="zc"><button data-z="-">−</button><button data-z="0" class="zv">100%</button><button data-z="+">+</button><button data-full>Open full</button></span></div><div class="wrap"><iframe title="Suganitam"></iframe></div></div>
-  <div class="cell" data-app="vritta"><div class="cap"><span>वृत्तविनोदः</span><span class="zc"><button data-z="-">−</button><button data-z="0" class="zv">100%</button><button data-z="+">+</button><button data-full>Open full</button></span></div><div class="wrap"><iframe title="Vrittavinodah"></iframe></div></div>
+<header>॥ श्रीः ॥&nbsp;&nbsp;अरुन्धती गुरुकुलम्</header>
+<div class="stage" id="stage">
+  <div class="cell" data-app="binary"><div class="zc"><button data-z="-">−</button><button data-z="0" class="zv">100%</button><button data-z="+">+</button></div><div class="wrap"><iframe title="Binary Converter"></iframe></div></div>
+  <div class="cell" data-app="sugan"><div class="zc"><button data-z="-">−</button><button data-z="0" class="zv">100%</button><button data-z="+">+</button></div><div class="wrap"><iframe title="Suganitam"></iframe></div></div>
+  <div class="cell bellcell" data-app="bell">
+    <div class="bell">
+      <div class="bt">घण्टा</div>
+      <button id="bellBtn" aria-label="Ring bell"><span id="bellIcon">🔔</span></button>
+      <div id="bellCount" aria-live="polite">0</div>
+      <button id="bellReset" aria-label="Reset count">↺ Reset</button>
+    </div>
+  </div>
+  <div class="cell" data-app="magic"><div class="zc"><button data-z="-">−</button><button data-z="0" class="zv">100%</button><button data-z="+">+</button></div><div class="wrap"><iframe title="Magic Square 7x7"></iframe></div></div>
+  <div class="cell" data-app="vritta"><div class="zc"><button data-z="-">−</button><button data-z="0" class="zv">100%</button><button data-z="+">+</button></div><div class="wrap"><iframe title="Vrittavinodah"></iframe></div></div>
 </div>
 
 <script type="text/plain" id="src-binary"><!DOCTYPE html>
@@ -317,11 +318,6 @@
 
 <div class="page">
   <div class="frame">
-    <header>
-      <p class="devanagari">अरुन्धती गुरुकुलम्</p>
-      <div class="rule"></div>
-      
-    </header>
 
     <div class="tabs" role="tablist">
       <button type="button" class="tab active" id="tabDecToBin" role="tab" aria-selected="true">Decimal → Binary</button>
@@ -337,8 +333,6 @@
     </div>
 
     <div class="result-area" id="resultArea"></div>
-
-    <footer>अरुन्धती गुरुकुलम्</footer>
   </div>
 </div>
 
@@ -553,6 +547,8 @@ button:hover{filter:brightness(1.1);}
 .cell.revealed{background:#6c4cff;color:#fff;cursor:default;}
 .cell.revealed:hover{transform:none;}
 
+.cell.typing::after{content:"";display:inline-block;width:4px;height:1em;margin-left:5px;background:#fff;animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 .sum-cell{
     background:#ffd66b;
     border-radius:14px;
@@ -578,7 +574,6 @@ button:hover{filter:brightness(1.1);}
 <body>
 
 <div class="container">
-	<h3>|| श्रीः ||</h3>
     <h1>मायामञ्जूषा</h1>
 
     <div class="controls">
@@ -604,6 +599,37 @@ let cellEls = [];       // cell elements (for Undo)
 let rowSumEls = [];
 let colSumEls = [];
 let diagSumEls = [];
+let typing = {};        // cells whose number is currently being typed
+let typingTimers = {};
+
+function cancelTyping(){
+    Object.keys(typingTimers).forEach(k => clearTimeout(typingTimers[k]));
+    typing = {}; typingTimers = {};
+}
+
+// types the number into the box one digit at a time, like a person typing it
+function typeInto(index, cell, text){
+    typing[index] = true;
+    cell.classList.add("revealed", "typing");
+    cell.textContent = "";
+    let i = 0;
+    function step(){
+        i++;
+        cell.textContent = text.slice(0, i);
+        if(i < text.length){
+            typingTimers[index] = setTimeout(step, 220 + Math.random() * 260);
+        } else {
+            typingTimers[index] = setTimeout(() => {
+                cell.classList.remove("typing");
+                delete typing[index]; delete typingTimers[index];
+                revealed[index] = true;
+                revealOrder.push(index);
+                updateSums();          // sums change only after the number is fully typed
+            }, 300);
+        }
+    }
+    typingTimers[index] = setTimeout(step, 350);
+}
 
 function generateSquare(){
 
@@ -632,6 +658,7 @@ function generateSquare(){
         111, g-601, 78, 131, 53,   121,   107
     ];
 
+    cancelTyping();
     revealed = new Array(N * N).fill(false);
     revealOrder = [];
     cellEls = [];
@@ -656,13 +683,8 @@ function generateSquare(){
         cellEls[index] = cell;
 
         cell.addEventListener("click", () => {
-            if(!revealed[index]){
-                cell.textContent = value;
-                cell.classList.add("revealed");
-                revealed[index] = true;
-                revealOrder.push(index);
-                updateSums();
-            }
+            if(revealed[index] || typing[index]) return;
+            typeInto(index, cell, String(value));
         });
 
         grid.appendChild(cell);
@@ -763,6 +785,7 @@ function undoReveal(){
 }
 
 function resetSquare(){
+    cancelTyping();
     document.getElementById("gInput").value = "";
     document.getElementById("grid").innerHTML = "";
     values = [];
@@ -3989,12 +4012,13 @@ body {
 #vv-msg{margin:0 auto 12px;max-width:760px;padding:10px 18px;border-radius:12px;background:#fff1f2;border:2px solid #e11d48;color:#9f1239;font:600 20px 'Noto Serif','Nirmala UI',Arial,sans-serif}
 #vv-msg[hidden]{display:none}
 
+body{margin-top:10px}
 
 </style>
     </head>
     <body>
         <center>
-            <b><b><b><b></b><h1>॥श्रीः॥</h1></b></b></b></b>
+            
             <b><h1>वृत्तविनोदः</h1></b>
         </center>
         <center>
@@ -4309,89 +4333,63 @@ body {
 <script>
 (function(){
   const apps=['binary','magic','sugan','vritta'];
-  // natural page size of each tool; used to shrink it to fit its box in the all-four view
+  // natural page size of each tool; each one is shrunk to fit its division
   const DESIGN={binary:[760,720],magic:[1640,1080],sugan:[820,720],vritta:[1180,1120]};
-  const stage=document.getElementById('stage');
   const $=s=>document.querySelector(s);
   const cell=a=>$('.cell[data-app="'+a+'"]');
   const frame=a=>cell(a).querySelector('iframe');
-  const loaded={}, zoom={binary:1,magic:1,sugan:1,vritta:1};
-  let view='tabs', current='binary';
+  const zoom={binary:1,magic:1,sugan:1,vritta:1};
   try{ const s=JSON.parse(localStorage.getItem('ganitaZoom')||'{}'); apps.forEach(a=>{ if(s[a]>=.25&&s[a]<=3) zoom[a]=s[a]; }); }catch(e){}
 
-  function load(a){
-    if(loaded[a]) return;
-    frame(a).srcdoc=document.getElementById('src-'+a).textContent.replace(/<\\\/script/g,'</script');
-    loaded[a]=true;
-  }
-  function focusFrame(a){ try{frame(a).contentWindow.focus()}catch(e){} }
+  apps.forEach(a=>{ frame(a).srcdoc=document.getElementById('src-'+a).textContent.replace(/<\\\/script/g,'</script'); });
 
   function fit(){
     apps.forEach(a=>{
       const f=frame(a), w=f.parentElement.clientWidth, h=f.parentElement.clientHeight;
-      if(!w||!h) return;                       // hidden cell
-      let base=1;
-      if(view==='all'){ const d=DESIGN[a]; base=Math.min(w/d[0],h/d[1]); }
-      const e=base*zoom[a];
+      if(!w||!h) return;
+      const d=DESIGN[a], e=Math.min(w/d[0],h/d[1])*zoom[a];
       f.style.width=(w/e)+'px'; f.style.height=(h/e)+'px'; f.style.transform='scale('+e+')';
     });
   }
-  function zoomUI(){
-    const pct=a=>Math.round(zoom[a]*100)+'%';
-    $('#zVal').textContent=pct(current);
-    apps.forEach(a=>{ cell(a).querySelector('.cap .zv').textContent=pct(a); });
-  }
+  function zoomUI(){ apps.forEach(a=>{ cell(a).querySelector('.zv').textContent=Math.round(zoom[a]*100)+'%'; }); }
   function setZoom(a,z){
     zoom[a]=Math.round(Math.min(3,Math.max(.25,z))*100)/100;
     try{localStorage.setItem('ganitaZoom',JSON.stringify(zoom))}catch(e){}
     fit(); zoomUI();
   }
-  const stepZ=(a,d)=>setZoom(a,zoom[a]+d*0.1);
+  apps.forEach(a=>cell(a).querySelector('.zc').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.z==='+') setZoom(a,zoom[a]+.1);
+    else if(b.dataset.z==='-') setZoom(a,zoom[a]-.1);
+    else setZoom(a,1);
+  }));
 
-  function render(){
-    stage.className='stage '+view;
-    apps.forEach(a=>{
-      cell(a).classList.toggle('active',a===current);
-      if(view==='all'||a===current) load(a);
-    });
-    document.querySelectorAll('nav button[data-app]').forEach(b=>{
-      const on=view==='tabs'&&b.dataset.app===current;
-      b.classList.toggle('active',on); b.setAttribute('aria-selected',on);
-    });
-    $('#viewBtn').textContent=view==='tabs'?'⊞ Show all 4':'▭ One at a time';
-    $('#zoomBox').hidden=view==='all';
-    zoomUI();
-    requestAnimationFrame(()=>{ fit(); if(view==='tabs') focusFrame(current); });
-    const h=view==='all'?'all':current;
-    if(location.hash!=='#'+h) history.replaceState(null,'','#'+h);
+  // ghantaa (bell) tally counter: every ring adds one
+  let bellN=0, actx=null;
+  function bellSound(){
+    try{
+      actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+      if(actx.state==='suspended') actx.resume();
+      const t=actx.currentTime, out=actx.createGain(); out.gain.value=.5; out.connect(actx.destination);
+      [[1,1,2.4],[2.76,.5,1.6],[5.4,.28,1.0],[8.93,.15,.6]].forEach(([r,a,d])=>{
+        const o=actx.createOscillator(), g=actx.createGain();
+        o.type='sine'; o.frequency.value=660*r;
+        g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(a,t+.005); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+        o.connect(g); g.connect(out); o.start(t); o.stop(t+d+.05);
+      });
+    }catch(e){}
   }
+  function ringBell(){
+    bellN++; $('#bellCount').textContent=bellN; bellSound();
+    const ic=$('#bellIcon'); ic.classList.remove('ring'); void ic.offsetWidth; ic.classList.add('ring');
+  }
+  $('.bellcell').addEventListener('mousedown',e=>e.preventDefault());
+  $('#bellBtn').addEventListener('click',ringBell);
+  $('#bellReset').addEventListener('click',()=>{ bellN=0; $('#bellCount').textContent=0; });
 
-
-  document.querySelectorAll('nav button[data-app]').forEach(b=>b.addEventListener('click',()=>{view='tabs';current=b.dataset.app;render();}));
-  document.querySelectorAll('.cap').forEach(cap=>{
-    const a=cap.parentElement.dataset.app;
-    cap.addEventListener('click',e=>{
-      const b=e.target.closest('button'); if(!b) return;
-      if(b.hasAttribute('data-full')){ view='tabs'; current=a; render(); }
-      else if(b.dataset.z==='+') stepZ(a,1);
-      else if(b.dataset.z==='-') stepZ(a,-1);
-      else if(b.dataset.z==='0') setZoom(a,1);
-    });
-    cap.parentElement.addEventListener('mouseenter',()=>{ if(view==='all'){ current=a; apps.forEach(x=>cell(x).classList.toggle('cur',x===a)); } });
-  });
-  $('#zOut').addEventListener('click',()=>stepZ(current,-1));
-  $('#zIn').addEventListener('click',()=>stepZ(current,1));
-  $('#zVal').addEventListener('click',()=>setZoom(current,1));
-  $('#viewBtn').addEventListener('click',()=>{view=view==='tabs'?'all':'tabs';render();});
   window.addEventListener('resize',fit);
-  window.addEventListener('hashchange',init);
-  function init(){
-    const h=location.hash.slice(1);
-    if(h==='all'){view='all';}
-    else{view='tabs'; current=apps.includes(h)?h:'binary';}
-    render();
-  }
-  init();
+  zoomUI();
+  requestAnimationFrame(fit);
 })();
 </script>
 </body>
