@@ -1373,7 +1373,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		});
 	});
 
-	function computeSum() {
+	function computeSum(keepFocus) {
 		const rowNumber = r => {
 			const digits = rowInputs(r).map(i => (i.value || '0').slice(0,1).replace(/[^\d]/g, '') || '0');
 			return BigInt(digits.join('') || '0');
@@ -1392,7 +1392,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		}
 		gameLive = false;
 		judge();
-		document.activeElement?.blur();
+		if (!keepFocus) document.activeElement?.blur();
 	}
 
 	/* ---------- checking the student's prediction ---------- */
@@ -1519,6 +1519,14 @@ document.addEventListener('DOMContentLoaded', () => {
 		if (e.shiftKey && k === 'r') { e.preventDefault(); resetAll(); }
 		else if (k === 'q') { e.preventDefault(); toggleRapid(); }
 		else if (e.key === 'Backspace') { e.preventDefault(); resetRow(); }
+	});
+
+	// refresh machine answer if any digit in rows 1-5 is changed after it is shown
+	document.addEventListener('keydown', e => {
+		if (!/^[0-4]-\d$/.test(e.target.id || '')) return;
+		setTimeout(() => {
+			if (rowInputs(11).every(i => i.value !== '')) computeSum(true);
+		}, 0);
 	});
 
 	applyTheme();
